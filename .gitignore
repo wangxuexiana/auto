@@ -1,0 +1,16 @@
+.env
+.venv/
+auth/
+output/
+memory/
+__pycache__/
+*.py[cod]
+*.storage-state.json
+.pytest_cache/
+manuals/generated/
+workflows/*.generated.yaml
+frontend/node_modules/
+frontend/dist/
+
+# IDE-local state.
+.idea/

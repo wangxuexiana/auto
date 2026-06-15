@@ -1,0 +1,88 @@
+task_type: coding_aesthetic_pairwise_singleimage
+
+match:
+  domains:
+    - aidp.juejin.cn
+  template_ids:
+    - "7645180039307185962"
+  template_types:
+    - "1000"
+  orgs:
+    - AIDP Coding
+
+source_manual: manuals/coding_aesthetic_pairwise_singleimage/source_manual.md
+rules: manuals/coding_aesthetic_pairwise_singleimage/rules.md
+reason_style: manuals/coding_aesthetic_pairwise_singleimage/reason_style.md
+personal_reason_style: manuals/coding_aesthetic_pairwise_singleimage/personal_reason_style.md
+learned_patterns: manuals/coding_aesthetic_pairwise_singleimage/learned_patterns.md
+
+steps:
+  - id: read_prompt
+    name: 阅读并确认 Prompt
+    action: confirm_prompt_if_needed
+    instruction: 如果页面要求阅读 Prompt，先展开/阅读并点击“我已阅读 Prompt”；如果运行记忆已经确认读过，不要重复点击。
+
+  - id: inspect_artifacts
+    name: 查看模型产物证据
+    action: inspect_artifacts
+    required_before_answer: true
+    instruction: 在选择结论或填写理由前，先打开页面提供的预览、网站链接、并排放大对比等证据入口，查看真实产物。
+
+  - id: detailed_visual_comparison
+    name: 逐项比较 A/B 视觉差异
+    action: record_visual_comparison
+    required_before_answer: true
+    dimensions:
+      - 布局与信息层级
+      - 色彩与排版
+      - 图像、图标与素材质量
+      - 一致性与细节精致度
+    instruction: 在放大/对比视图下逐项检查四个维度，分别记录 A 和 B 的具体可见差异；不能只写“整体接近”。选择基本相当前，必须确认四个维度都没有足以支持 A 或 B 的稳定优势。
+
+  - id: discard
+    name: 填写 Step 1 是否废弃
+    action: choose_radio_by_label
+    label: Step 1 是否废弃
+    options:
+      - 不废弃
+      - 此题废弃
+    instruction: 是否废弃的判断依据来自外部标注手册；不要在 YAML 里写死废弃规则。
+
+  - id: page_usage
+    name: 填写 Step 1.5 页面用途
+    action: select_by_label
+    label: Step 1.5 页面用途
+    instruction: 根据当前题 Prompt 和产物内容选择页面用途；下拉框优先用 open_field_by_label 后接 select_option_by_text。
+
+  - id: overall_judgement
+    name: 填写 Step 2 总体判断与备注
+    action: judge_with_manual
+    label: Step 2 总体判断与备注
+    fields:
+      radio: Step 2 总体判断与备注
+      reason: 总体备注
+    options:
+      a_better: A 更美 [-1]
+      equal: 基本相当 [0]
+      b_better: B 更美 [1]
+    instruction: 结合外部标注手册和当前产物证据选择总体结论；总体备注必须严格遵守理由风格文件的长度、禁用词和口吻要求。
+
+  - id: dimension_reasons
+    name: 填写 Step 3 四维度理由
+    action: fill_reasons_with_manual
+    label: Step 3 四维度理由
+    dimensions:
+      - 布局与信息层级
+      - 色彩与排版
+      - 图像、图标与素材质量
+      - 一致性与细节精致度
+    instruction: 每个维度都要结合外部标注手册和当前产物证据填写；维度理由必须严格遵守理由风格文件的长度、禁用词和口吻要求，不复用上一题理由。
+
+  - id: finish
+    name: 停止并等待人工复核
+    action: finish_for_human_review
+    instruction: 字段填写完成后默认不要提交，使用 Finish 说明等待人工复核。
+
+submit:
+  allow_auto_submit: false
+  instruction: 默认禁止点击“提交”或“继续下一题”；由人工复核后手动提交。
