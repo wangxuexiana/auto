@@ -1,0 +1,14 @@
+[project]
+name = "auto-annotation-agent"
+version = "0.1.0"
+description = "用于数据标注页面的 ReAct 浏览器 agent"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.124.0",
+    "playwright>=1.56.0",
+    "pyyaml>=6.0.3",
+    "uvicorn[standard]>=0.38.0",
+]
+
+[project.scripts]
+annotation-api = "annotation_server.app:main"
